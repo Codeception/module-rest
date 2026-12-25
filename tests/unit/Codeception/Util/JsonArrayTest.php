@@ -58,6 +58,13 @@ final class JsonArrayTest extends Unit
         $this->assertEquals(1, $jsonArray->evaluateXPath("count(//null[text() = ''])"));
         $this->assertEquals(1, $jsonArray->evaluateXPath("count(//string[@type = 'string'])"));
     }
+
+    public function testXPathOfEmptyAndSpecialStrings()
+    {
+        $jsonArray = new JsonArray('{"empty": "", "special": "a < b & \\"c\\""}');
+        $this->assertEquals(1, $jsonArray->evaluateXPath("count(//empty[text() = ''])"));
+        $this->assertSame('a < b & "c"', $jsonArray->evaluateXPath('string(//special)'));
+    }
       
     public function testXPathLocation()
     {

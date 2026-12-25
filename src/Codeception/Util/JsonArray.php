@@ -138,11 +138,11 @@ class JsonArray
                 $subNode->setAttribute('type', 'number');
                 break;
             case 'NULL':
-                $subNode->nodeValue = '';
+                $subNode->appendChild($subNode->ownerDocument->createTextNode(''));
                 $subNode->setAttribute('type', 'null');
                 break;
             default:
-                $subNode->nodeValue = htmlspecialchars((string) $value);
+                $subNode->appendChild($subNode->ownerDocument->createTextNode((string) $value));
                 $subNode->setAttribute('type', 'string');
                 break;
         }
